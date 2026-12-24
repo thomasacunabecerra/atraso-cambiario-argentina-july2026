@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,microtype,caption,float,threeparttable,xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\input{resultados/datos}\input{resultados/cointegracion}\input{resultados/estar}\input{resultados/madf}\input{resultados/desvios}
+\newcommand{\nota}[1]{\par\vspace{2pt}{\footnotesize\emph{Nota:} #1}}
+\title{¿Hay atraso cambiario en Argentina?\\[4pt]\large Cuatro aproximaciones al tipo de cambio real de equilibrio}
+\author{Thomas J. Acuña Becerra\thanks{Facultad de Ciencias Económicas, Universidad Nacional de Córdoba. \href{mailto:thomas.acuna@mi.unc.edu.ar}{thomas.acuna@mi.unc.edu.ar}. Trabajo aplicado; no es una publicación con referato. El código se desarrolló con asistencia de inteligencia artificial (Claude, de Anthropic).}}
+\date{Diciembre de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Hablar de «atraso cambiario» exige una referencia: el tipo de cambio real (TCR) de equilibrio, que no se observa. Este trabajo prueba tres métodos econométricos sobre datos argentinos y contrasta una medida simple de desvío con la evaluación del FMI. (i)~Un modelo de Balassa-Samuelson con EEUU (2004--2025) no muestra cointegración, y la productividad entra con el signo contrario al teórico. (ii)~El TCR multilateral mensual (1997--2026) no presenta evidencia robusta de reversión no lineal tipo ESTAR. (iii)~Un test multivariado sobre cuatro TCR bilaterales rechaza la raíz unitaria conjunta en torno al 10\% (al 5\% con un solo rezago): evidencia moderada de reversión. En 2025 el peso estuvo entre \apxxve\% y \apxxvb\% más apreciado que su promedio histórico, según el período de referencia. El FMI estimó una brecha de 9,6\% a 22,2\% para ese año. Los indicios apuntan a un peso apreciado, pero su magnitud depende de la referencia elegida y ninguno de los modelos estimados permite fijarla con precisión.
+\end{abstract}
+
+\section{La pregunta}
+«¿Hay atraso cambiario?» parece una pregunta de sí o no, pero esconde otra: ¿atraso respecto de qué? El TCR está atrasado si el peso está más apreciado de lo que justifican los fundamentos de la economía. Ese nivel de equilibrio es un concepto de largo plazo y no se observa: hay que estimarlo, y cada método implica una teoría distinta sobre qué lo determina.
+
+La distinción importa. Un peso apreciado abarata las importaciones y eleva el salario en dólares, pero encarece la producción local frente a la externa y tiende a deteriorar la cuenta corriente. Si la apreciación refleja mejoras genuinas, como mayor productividad o nuevas exportaciones, es parte del equilibrio y no hay nada que corregir. Si se apoya en financiamiento transitorio, en controles o en el uso del tipo de cambio como ancla de la inflación, es más probable que se revierta, muchas veces con una devaluación brusca. Mirar solo si el peso está «caro» frente a su historia no permite separar los dos casos.
+
+En todo el trabajo se usa la convención del BCRA: \textbf{una suba del TCR es una depreciación real}; una baja, una apreciación.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig1_itcrm}
+\caption{Índice de Tipo de Cambio Real Multilateral, enero de 1997 a junio de 2026}\label{f1}
+\nota{promedios mensuales. Fuente: elaboración propia con datos del BCRA.}
+\end{figure}
+
+La Figura~\ref{f1} anticipa el problema central: la historia del TCR argentino está dominada por pocos saltos grandes, asociados a crisis externas y cambios de régimen cambiario, y no por los movimientos lentos que describen las teorías de largo plazo. En junio de 2026 el índice era \ultimo, un \caida\% inferior a su media geométrica (\mediageo) y en el percentil \percentil{} de la muestra.
+
+\section{Qué enfoques existen y por qué se eligieron estos}
+La literatura ofrece varias respuestas a «equilibrio respecto de qué». La Tabla~\ref{t0} resume las consideradas.
+
+\begin{table}[H]\centering\small
+\caption{Enfoques considerados}\label{t0}
+\begin{tabular}{@{}p{3.6cm}p{5.6cm}p{5.8cm}@{}}\toprule
+Enfoque & El equilibrio es\dots & Decisión\\\midrule
+Balassa-Samuelson & el nivel que surge de la productividad relativa & Estimado (modelo 1): teoría explícita y datos disponibles\\[2pt]
+BEER (Clark y MacDonald, 1998) & el que predice un conjunto amplio de fundamentos & Solo en parte: el modelo 1 con consumo público es una versión mínima\\[2pt]
+Paridad de poder adquisitivo con reversión no lineal & una media estable a la que el TCR vuelve si se aleja mucho & Estimado (modelos 2 y 3): solo requiere el TCR\\[2pt]
+FEER / balance macroeconómico (Williamson, 1994; FMI) & el compatible con una cuenta corriente sostenible & Usado como contraste externo: requiere un panel de países y juicio sobre qué es sostenible\\[2pt]
+Efecto Penn & el nivel de precios acorde al ingreso per cápita & No estimado: es una comparación entre países\\\bottomrule
+\end{tabular}
+\end{table}
+
+El recorrido fue secuencial. Se empezó por Balassa-Samuelson porque es la teoría que da contenido económico a la idea de equilibrio: la apreciación puede estar justificada. Como no apareció una relación estable, se pasó a una pregunta menos exigente: no \emph{qué determina} el equilibrio, sino si el TCR \emph{vuelve} a algún nivel. El contraste con el FMI cierra el trabajo con un enfoque que no depende de tests de raíz unitaria.
+
+\section{Datos y decisiones de medición}
+\begin{table}[H]\centering\small
+\caption{Fuentes y construcción de las variables}\label{t1}
+\begin{tabular}{@{}p{4.1cm}p{5.0cm}p{5.9cm}@{}}\toprule
+Variable & Fuente & Tratamiento\\\midrule
+TCR multilateral y bilaterales & BCRA, ITCRM & Promedios mensuales; anuales para el modelo~1\\
+Valor agregado sectorial & INDEC, precios de 2004 & Suma de los cuatro trimestres\\
+Empleo sectorial & OEDE--SIPA, asalariados privados registrados & Promedio de los cuatro trimestres\\
+Productividad de EEUU & BLS vía FRED (OPHMFG, OPHNFB) & Manufactura sobre total no agrícola\\
+Consumo público / PBI & Banco Mundial (NE.CON.GOVT.ZS) & Argentina menos EEUU; sin dato de EEUU para 2025\\\bottomrule
+\end{tabular}
+\end{table}
+
+Cuatro decisiones condicionan los resultados del modelo 1:
+
+\textbf{Qué es transable.} Agro, pesca, minería e industria manufacturera se tratan como transables. Electricidad, construcción, comercio, hotelería, transporte, finanzas, servicios empresariales, enseñanza, salud y otros servicios, como no transables. Es la división habitual, aunque imperfecta: el turismo o los servicios basados en el conocimiento también se comercian. Se excluyen la administración pública y el servicio doméstico, que no tienen empleo comparable en la fuente.
+
+\textbf{Qué empleo usar.} Los registros de OEDE--SIPA son completos y coinciden con la desagregación de INDEC, pero dejan afuera el empleo informal. La alternativa, la EPH, capta la informalidad pero es muestral y solo urbana, un problema serio para el agro. Se priorizó la compatibilidad sectorial, a costa de sobrestimar la productividad donde hay más informalidad.
+
+\textbf{Contra quién comparar.} La canasta del ITCRM sería más representativa: EEUU pesa \pondusa\% (mayo de 2026), contra \pondbra\% de Brasil. Pero exige productividad sectorial comparable de cada socio. Se optó por EEUU, que publica series de calidad y es una referencia habitual en esta literatura. El costo es que el modelo 1 explica un TCR bilateral, no el multilateral.
+
+\textbf{Frecuencia anual o trimestral.} La productividad transable del segundo trimestre supera a la del primero en \cosecha\% en promedio, por la cosecha gruesa. Usar datos trimestrales obligaba a desestacionalizar, lo que puede distorsionar los tests de raíz unitaria (Ghysels, 1990), o a modelar raíces estacionales. Y la ganancia sería menor que la aparente: para detectar reversión a la media importa sobre todo \emph{cuántos años} cubre la muestra, no en cuántas partes se divide cada año (Shiller y Perron, 1985). Se eligió la frecuencia anual.
+
+\section{Modelo 1: Balassa-Samuelson}
+Balassa (1964) y Samuelson (1964) parten de que el comercio iguala los precios de los transables entre países, pero no los de los no transables. Si mejora la productividad de la industria o el agro, suben los salarios de esos sectores. Como los trabajadores pueden moverse, suben también en los servicios, donde la productividad no mejoró, y los servicios se encarecen. El país se vuelve más caro sin perder competitividad: es una \textbf{apreciación de equilibrio}, no un atraso (véase la síntesis de Asea y Corden, 1994). El modelo permite, en principio, descontar esa parte y llamar desvío solo al resto.
+
+Siguiendo a Hsieh (1982) y Chinn y Johnston (1997) se estima
+\begin{equation}
+q_t=\alpha+\beta\,\mathit{dif}_t+\delta\,\mathit{gob}_t+u_t,\qquad
+\mathit{dif}_t=\ln\!\left(\frac{A^{T}_t}{A^{N}_t}\right)^{\!ARG}\!\!-\ln\!\left(\frac{A^{T}_t}{A^{N}_t}\right)^{\!EEUU},
+\end{equation}
+donde $q$ es el logaritmo del TCR bilateral, $A$ la productividad laboral y $\mathit{gob}$ el diferencial de consumo público. La teoría predice $\beta<0$ y $\delta<0$.
+
+\textbf{Por qué el consumo público.} Agrega un canal de demanda al canal de oferta: el Estado gasta sobre todo en servicios no transables, lo que eleva su precio relativo y aprecia la moneda. Se lo prefirió a otros candidatos porque integra la especificación preferida de Chinn y Johnston (1997), mientras que los términos de intercambio y el petróleo no resultan significativos en la mayoría de sus regresiones por país. Con 22 datos, además, cada regresor adicional es costoso.
+
+\textbf{Qué se exige para hablar de equilibrio.} No alcanza con que las variables se muevan juntas. Hay relación de largo plazo si los residuos son estacionarios (Engle y Granger, 1987).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig2_series}
+\caption{Series del modelo 1, Argentina respecto de EEUU, 2004--2025}
+\end{figure}
+
+\textbf{Orden de integración.} El test ADF no rechaza raíz unitaria en ninguna serie ($p=\adfpq$ para $q$, \adfpdif{} para $\mathit{dif}$ y \adfpgob{} para $\mathit{gob}$). El KPSS rechaza estacionariedad al 5\% en $\mathit{dif}$ y $\mathit{gob}$, pero no en $q$, cuyo resultado es ambiguo. Que ambos tests dejen dudas es esperable en una serie que revierte muy lentamente: Rogoff (1996) ubica el consenso sobre la vida media de los desvíos de la paridad entre tres y cinco años. Se tratan las tres como I(1), un supuesto razonable pero no demostrado con 22 datos.
+
+\begin{table}[H]\centering\small
+\begin{threeparttable}
+\caption{Regresiones de largo plazo. Variable dependiente: log del TCR bilateral}\label{t2}
+\begin{tabular}{lccc}\toprule
+ & (1) & (2) & (3)\\
+ & 2004--2025 & 2004--2024 & 2004--2024\\\midrule
+Diferencial de productividad & \bdifA & \bdifAb & \bdifB\\
+ & (\sedifA) & (\sedifAb) & (\sedifB)\\
+Diferencial de consumo público & & & \bgobB\\
+ & & & (\segobB)\\
+Constante & \bcA & \bcAb & \bcB\\
+ & (\secA) & (\secAb) & (\secB)\\\midrule
+Observaciones & \nA & \nAb & \nB\\
+$R^2$ & \rrA & \rrAb & \rrB\\
+Durbin-Watson & \dwA & \dwAb & \dwB\\\midrule
+Engle-Granger, 0 rezagos & \egAcero & \egAbcero & \egBcero\\
+Engle-Granger, 1 rezago & \egAuno & \egAbuno & \egBuno\\
+Engle-Granger, 2 rezagos & \egAdos & \egAbdos & \egBdos\\
+Valor crítico al 10\% / 5\% & \cvAdiez{} / \cvAcinco & \cvAdiez{} / \cvAcinco & \cvBdiez{} / \cvBcinco\\\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize\item Errores estándar de MCO entre paréntesis. No permiten inferencia válida si las series no cointegran. H0 de Engle-Granger: no hay cointegración; se rechaza si el estadístico es menor que el crítico. Críticos de MacKinnon (2010), con constante.\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Resultado.} No se rechaza la ausencia de cointegración en ninguna especificación, y la productividad tiene signo positivo, contrario a la teoría. El consumo público tiene el signo esperado y lleva el $R^2$ a \rrB, pero un buen ajuste entre series con tendencia no prueba una relación de equilibrio: puede ser espurio (Granger y Newbold, 1974). La columna (3) es el caso menos claro, porque sin rezagos el estadístico (\egBcero) queda cerca del crítico al 10\%. Con uno o más rezagos se aleja. Por eso \textbf{los residuos no se interpretan como medida de atraso cambiario}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.92\textwidth]{fig3_ajuste}
+\caption{TCR bilateral observado y ajustado por cada modelo}
+\end{figure}
+
+\textbf{¿Por qué la productividad tiene el signo «equivocado»?} Los datos sugieren una explicación. Entre 2017 y 2025 el diferencial subió \subedif{} puntos logarítmicos, pero la productividad relativa argentina casi no cambió (\subearg): el movimiento viene de EEUU, donde la manufactura se rezagó respecto del resto de la economía (aporte de \subeusa). En esos años el TCR bilateral \emph{subió} \subeq{} puntos, por la crisis de 2018--2019 y la devaluación de 2023. El modelo asocia así dos movimientos de origen distinto. No hubo en Argentina un proceso de crecimiento de la productividad transable como el que la teoría supone, y el TCR respondió a crisis de balanza de pagos y cambios de régimen.
+
+\textbf{¿Y el consumo público?} Su coeficiente admite otra lectura. El cociente se mide a precios corrientes, y los salarios públicos son un precio no transable: cuando el peso se aprecia, la participación del consumo público en el PBI puede subir sin que el Estado consuma más. La causalidad iría entonces del TCR al cociente, y no al revés. Chinn y Johnston usan consumo público real, lo que atenúa ese problema.
+
+\textbf{Por qué no se siguieron agregando variables.} Probar combinaciones, comparadores o ventanas hasta que el signo y la significatividad «salgan bien» habría producido un resultado a medida. Que este canal no alcance para explicar el TCR argentino en el período es, en sí, un resultado. Tampoco es sorprendente: Chinn y Johnston (1997) concluyen que es extremadamente difícil hallar cointegración con 22 años de datos para un tipo de cambio individual, y obtienen evidencia más favorable en un panel de 14 países de la OCDE. Canzoneri, Cumby y Diba (1996) también recurren a un panel. Ese es el camino natural para insistir con esta teoría, pero exige productividad sectorial comparable para varios socios.
+
+\section{Modelo 2: reversión no lineal (ESTAR)}
+\textbf{Por qué cambiar de enfoque.} El modelo 1 pedía mucho: datos sectoriales de dos países y una relación estable entre ellos. La paridad de poder adquisitivo pide menos: que exista un nivel al que el TCR regrese, sin explicar de qué depende. El equilibrio es aquí una media constante, lo que supone que los fundamentos no la desplazaron de manera permanente. Es un supuesto fuerte, pero contrastable en parte.
+
+Si un bien cuesta 5\% más en Argentina que afuera, fletes, aranceles y trámites pueden hacer que no convenga importarlo, y la diferencia persiste. Si cuesta 40\% más, conviene, y ese comercio presiona al TCR de vuelta. El TCR se parecería así a un paseo aleatorio cerca del equilibrio y revertiría con fuerza lejos de él. Eso explicaría por qué los tests lineales casi nunca encuentran reversión. Taylor, Peel y Sarno (2001) lo modelan como
+\begin{equation}
+\Delta q_t=\gamma\,(q_{t-1}-\mu)\left[1-e^{-\theta (q_{t-d}-\mu)^2}\right]+\varepsilon_t ,\qquad \theta>0,\ \gamma<0 .
+\end{equation}
+Sarno y Taylor (2002) revisan la evidencia. Como solo requiere el TCR, se usa el ITCRM mensual: 354 observaciones. La ganancia real, por el argumento de la sección anterior sobre frecuencia y años, es pasar de 22 a 29 años y medio e incluir la salida de la convertibilidad, no multiplicar por 16 la información. Aquí $\mu$ se aproxima con la media muestral y, para estimar, $\theta$ se expresa en unidades de la varianza de $q_{t-d}$.
+
+\textbf{Test de linealidad.} Bajo la hipótesis nula $\theta$ no está identificado, por lo que se usa la regresión auxiliar de Teräsvirta (1994): a un AR lineal, \emph{que ya incluye el nivel rezagado}, se agregan los productos de $q_{t-1}$ con potencias de $q_{t-d}$. Se testea si esos términos son nulos.
+
+\begin{table}[H]\centering\small
+\begin{threeparttable}
+\caption{Test de linealidad del ITCRM, $p$-valores según el rezago de transición $d$}\label{t3}
+\begin{tabular}{lcccccc}\toprule
+$d$ (meses) & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+$F$ & \Funo & \Fdos & \Ftres & \Fcuatro & \Fcinco & \Fseis\\
+$p$-valor clásico & \Fpuno & \Fpdos & \Fptres & \Fpcuatro & \Fpcinco & \Fpseis\\
+$p$-valor robusto (HC3) & \Wpuno & \Wpdos & \Wptres & \Wpcuatro & \Wpcinco & \Wpseis\\\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize\item Cuatro rezagos de $\Delta q$. Los $p$-valores suponen estacionariedad; son aproximados si hay raíz unitaria.\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Resultado.} No se rechaza linealidad para ningún $d$. La especificación importa: si se omite el nivel rezagado en la hipótesis nula, el contraste conjunto «rechaza» con $p=\Fmezcla$ para $d=3$, pero ese rechazo mezcla reversión \emph{lineal} con no linealidad y no debe leerse como evidencia de ESTAR. El test de Kapetanios, Shin y Snell (2003), que contrasta raíz unitaria contra ESTAR, da \kss{} (crítico al 10\%: $-2{,}66$) y \ksshc{} con errores robustos: tampoco rechaza, aunque el primero queda cerca. El ADF lineal tampoco lo hace ($p=\adfmp$).
+
+La estimación confirma el diagnóstico. Para cada $\theta$ fijo se estimó $\gamma$ por MCO; la suma de cuadrados de los residuos (SCR) apenas varía (hasta \rangotres\%) entre $\theta=0{,}001$ y $\theta=50$, y su mínimo cae en el borde de la grilla (Figura~\ref{f4}). Con $d=3$, el mejor ESTAR reduce la SCR del AR(1) lineal solo \mejoratres\%; con $d=1$, \mejorauno\%. \textbf{$\theta$ y $\gamma$ no están identificados por separado}: los datos no distinguen una corrección débil que actúa siempre de una fuerte que casi nunca se activa. Por eso no se reportan velocidades de ajuste.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.85\textwidth]{fig4_perfil}
+\caption{Perfil de la suma de cuadrados en $\theta$: una superficie casi plana}\label{f4}
+\end{figure}
+
+\textbf{Interpretación.} El mecanismo se pensó para monedas de economías desarrolladas, donde el arbitraje de bienes opera con relativa libertad. En Argentina buena parte de la muestra transcurre con controles cambiarios y restricciones al comercio, y las correcciones grandes no fueron graduales: llegaron en pocos meses, por devaluación. Un modelo de transición suave difícilmente capture esos saltos. Esto es una conjetura compatible con los resultados, no algo que el test demuestre.
+
+\section{Modelo 3: raíz unitaria multivariada (MADF)}
+\textbf{Por qué un sistema.} Los dos modelos anteriores chocan con el mismo límite: una sola serie informa poco sobre un proceso de reversión lento. Una salida es sumar años, que no hay; otra, sumar series. La pregunta económica es la misma, si el TCR vuelve a un nivel, pero ahora se la formula para varios socios a la vez y se aprovecha que sus perturbaciones están relacionadas. Taylor y Sarno (1998) proponen estimar varios TCR en conjunto por SUR y contrastar que \emph{todos} tengan raíz unitaria:
+\begin{equation}
+\Delta q_{it}=\mu_i+\rho_i\,q_{i,t-1}+\sum_{j=1}^{p}\phi_{ij}\,\Delta q_{i,t-j}+\varepsilon_{it},\qquad H_0:\rho_1=\dots=\rho_4=0 .
+\end{equation}
+Se usan los bilaterales con Brasil, China, Zona Euro y EEUU, los cuatro socios de mayor ponderación en el ITCRM (\pondsuma\% en conjunto en mayo de 2026). El estadístico de Wald no tiene distribución estándar bajo H0, de modo que los valores críticos se obtienen por \emph{bootstrap} (5.000 réplicas), remuestreando meses completos para conservar la correlación entre monedas. La especificación base usa tres rezagos.
+
+\begin{table}[H]\centering\small
+\begin{threeparttable}
+\caption{Test MADF sobre cuatro TCR bilaterales, 1997--2026}\label{t4}
+\begin{tabular}{lccccc}\toprule
+ & Wald & Crítico 10\% & Crítico 5\% & $p$ (i.i.d.) & $p$ (\emph{wild})\\\midrule
+1 rezago (mínimo BIC) & \wunoI & \cvdunoI & \cvcunoI & \pvunoI & \pvunoW\\
+3 rezagos (base) & \wtresI & \cvdtresI & \cvctresI & \pvtresI & \pvtresW\\
+6 rezagos & \wseisI & \cvdseisI & \cvcseisI & \pvseisI & \pvseisW\\\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize\item Críticos del \emph{bootstrap} i.i.d. El \emph{wild bootstrap} admite heterocedasticidad.\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.85\textwidth]{fig5_madf}
+\caption{Distribución del estadístico bajo raíz unitaria conjunta (3 rezagos)}
+\end{figure}
+
+\textbf{Resultado.} Por separado, ningún bilateral rechaza raíz unitaria ($p$ entre \adfpchn{} y \adfpbra). En conjunto, se rechaza en torno al 10\% en la especificación base y al 5\% con un rezago. Es evidencia \textbf{moderada} de reversión, con dos límites: rechazar H0 implica que \emph{al menos una} serie es estacionaria, no las cuatro; y los bilaterales comparten el peso y están muy correlacionados, por lo que aportan menos información que cuatro series independientes.
+
+El resultado sugiere que los desvíos no son del todo permanentes, pero no que la media de la muestra sea el equilibrio de hoy (véase la sección~\ref{s7}). Tampoco dice a qué velocidad se corrigen ni si la corrección llega por precios o por una devaluación.
+
+\section{Contraste: desvío de la media y evaluación del FMI}\label{s7}
+El ejercicio más habitual en el debate público es comparar el TCR con su media histórica. Se calcula aquí cuánto más apreciado está el peso que esa media, probando distintos inicios porque no hay uno neutral: empezar en 1997 incluye la convertibilidad; en 2002, el TCR alto posterior a la crisis; en 2016, un período con más apreciación.
+
+El FMI cambia la pregunta: no si el peso está caro frente a su pasado, sino \textbf{si a este tipo de cambio las cuentas externas son sostenibles}. Estima la cuenta corriente acorde con los fundamentos y las políticas deseables (metodología EBA; Allen y otros, 2023), calcula la brecha con la observada y la traduce a TCR con una semielasticidad, de 0,16 para Argentina. Para 2025 halló una brecha de cuenta corriente de $-2{,}5$\% del PBI, equivalente a una \textbf{sobrevaluación de 9,6\% a 22,2\%}, con punto medio de 15,9\% (FMI, 2026). Para el promedio de 2024 el rango había sido de 6\% a 18\% (FMI, 2025). El propio organismo advierte que la incertidumbre es alta.
+
+Dos aspectos de ese cálculo ayudan a leerlo. Primero, para Argentina la evaluación se apoya en el modelo de cuenta corriente y no en una regresión del TCR: el país está en la muestra de estimación del primero, pero no en la de los modelos de TCR (Allen y otros, 2023). Estos se reportan solo como referencia: para 2024 dieron 18,9\% y 8,7\%, según la versión. Segundo, el resultado depende de un juicio sobre qué políticas son deseables; en 2024, por ejemplo, el organismo exigió una cuenta corriente más alta que la del modelo por la escasez de reservas. No es entonces una medida «pura» que los modelos de este trabajo debieran replicar, sino otra definición de equilibrio.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.95\textwidth]{fig6_fmi}
+\caption{Apreciación del peso respecto de su media, según el inicio de la muestra, y rango del FMI}\label{f6}
+\nota{valores positivos indican un peso más apreciado. La media se calcula desde el año indicado hasta junio de 2026. Los rangos del FMI provienen de una metodología distinta y no son estrictamente comparables.}
+\end{figure}
+
+En junio de 2026 el peso estaba entre \apjune\% y \apjunb\% más apreciado que su media, según el inicio elegido. El signo es el mismo en todos los casos, pero la magnitud no: incluir la década de 2000, de TCR alto, puede casi duplicar el desvío. La coincidencia de signo con el FMI es sugerente, no una validación mutua.
+
+\textbf{Por qué la media histórica no es un equilibrio.} Lucas (1976) advirtió que las regularidades estimadas bajo un régimen de política no tienen por qué sobrevivir a un cambio de régimen, porque cambian las expectativas y las decisiones que las generaban. La media del TCR es una de esas regularidades: resume las políticas, la estructura productiva y la confianza en la moneda de cada época. Los datos lo ilustran: la media fue de \mediaconv{} en 1997--2001, de \mediapost{} entre enero de 2002 y octubre de 2011, y de \mediarec{} desde entonces. Si hoy cambiaron la estructura exportadora, el régimen fiscal o la demanda de pesos, el equilibrio actual puede ser más apreciado que la media de la muestra, y el desvío de la Figura~\ref{f6} no mediría un atraso. La objeción tampoco prueba lo contrario: que el equilibrio \emph{pueda} haber cambiado no demuestra que lo haya hecho, ni cuánto. El desvío de la media se presenta, entonces, como descripción y no como medida de desequilibrio. La misma cautela alcanza a los modelos 1 a 3, que suponen parámetros constantes entre regímenes.
+
+\section{Conclusiones}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.6cm}p{6.2cm}p{5.2cm}@{}}\toprule
+Enfoque & Hallazgo & ¿Mide el atraso?\\\midrule
+Balassa-Samuelson & Sin cointegración; signo de la productividad opuesto al teórico & No\\
+ESTAR & Linealidad no rechazada; parámetros no identificados & No\\
+MADF & Raíz unitaria conjunta rechazada en torno al 10\% & No; solo sugiere reversión\\
+Desvío de la media & Peso apreciado con todos los inicios probados & No; describe, no define un equilibrio\\
+FMI (externo) & Sobrevaluación de 9,6\%--22,2\% en 2025 & Sí, con alta incertidumbre\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Respuesta a la pregunta inicial.} Los indicios disponibles apuntan a un peso apreciado en 2024--2026, pero «apreciado» no equivale a «atrasado». Para lo segundo hace falta un equilibrio, y los modelos estimados aquí no permiten cuantificarlo. La única cifra de desvío de equilibrio que se cita es la del FMI, y descansa en su propia definición de sostenibilidad.
+
+\textbf{Qué se aprendió.} El TCR argentino del período responde más a crisis externas y cambios de régimen que a los fundamentos lentos de los libros de texto, y eso deja poca información para estimar un largo plazo. Un $R^2$ alto o un $p$-valor bajo pueden engañar si no se verifica qué hipótesis se está contrastando: ocurrió con el consumo público en el modelo 1 y con el test de linealidad en el modelo 2. No hallar cointegración con 22 datos anuales tampoco prueba que los fundamentos sean irrelevantes: la potencia de estos tests es baja.
+
+\textbf{Limitaciones.} (i)~La productividad divide el valor agregado total por el empleo privado \emph{registrado}, lo que la distorsiona donde hay más informalidad. (ii)~Para EEUU, el denominador es el sector no agrícola completo, que incluye a la manufactura. (iii)~El modelo 1 omite los costos laborales unitarios de Hsieh y otros fundamentos, como términos de intercambio y activos externos netos. (iv)~No se modelan quiebres por cambios de régimen cambiario. (v)~Los últimos datos de INDEC, OEDE y BCRA son provisorios.
+
+\textbf{Extensiones.} Un panel con socios comerciales, empezando por Brasil; datos trimestrales con tratamiento de raíces estacionales; y una versión reducida del modelo de cuenta corriente del FMI con datos públicos, sobre su muestra de 52 países.
+
+\clearpage
+\makeatletter\renewcommand{\@biblabel}[1]{}\makeatother
+\begin{thebibliography}{}\small\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{r1} Allen, C., Casas, C., Ganelli, G., Juvenal, L., Leigh, D., Rabanal, P., Rebillard, C., Rodriguez, J. y Tovar Jalles, J. (2023). \emph{2022 Update of the External Balance Assessment Methodology}. IMF Working Paper 23/47.
+\bibitem{r2} Asea, P. K. y Corden, W. M. (1994). The Balassa-Samuelson Model: An Overview. \emph{Review of International Economics}, 2(3), 191--200.
+\bibitem{r3} Balassa, B. (1964). The Purchasing-Power Parity Doctrine: A Reappraisal. \emph{Journal of Political Economy}, 72(6), 584--596.
+\bibitem{r4} Canzoneri, M. B., Cumby, R. E. y Diba, B. (1996). \emph{Relative Labor Productivity and the Real Exchange Rate in the Long Run: Evidence for a Panel of OECD Countries}. NBER Working Paper 5676.
+\bibitem{r5} Chinn, M. y Johnston, L. (1997). \emph{Real Exchange Rate Levels, Productivity and Demand Shocks: Evidence from a Panel of 14 Countries}. IMF Working Paper 97/66.
+\bibitem{cm} Clark, P. B. y MacDonald, R. (1998). \emph{Exchange Rates and Economic Fundamentals: A Methodological Comparison of BEERs and FEERs}. IMF Working Paper 98/67.
+\bibitem{r6} Engle, R. F. y Granger, C. W. J. (1987). Co-integration and Error Correction: Representation, Estimation, and Testing. \emph{Econometrica}, 55(2), 251--276.
+\bibitem{r7} Fondo Monetario Internacional (2025). \emph{External Sector Report: Global Imbalances in a Shifting World}. Washington, DC, julio.
+\bibitem{r8} Fondo Monetario Internacional (2026). \emph{External Sector Report: Amid Rising Imbalances, the Case for Rebalancing}. Washington, DC, julio. \href{https://www.imf.org/-/media/files/publications/esr/2026/english/ch2.pdf}{Capítulo 2}.
+\bibitem{gh} Ghysels, E. (1990). Unit-Root Tests and Seasonal Adjustment: The Case of U.S. Postwar Real GNP. \emph{Journal of Business \& Economic Statistics}, 8(2), 145--152.
+\bibitem{r9} Granger, C. W. J. y Newbold, P. (1974). Spurious Regressions in Econometrics. \emph{Journal of Econometrics}, 2(2), 111--120.
+\bibitem{r10} Hsieh, D. A. (1982). The Determination of the Real Exchange Rate: The Productivity Approach. \emph{Journal of International Economics}, 12(3--4), 355--362.
+\bibitem{r11} Kapetanios, G., Shin, Y. y Snell, A. (2003). Testing for a Unit Root in the Nonlinear STAR Framework. \emph{Journal of Econometrics}, 112(2), 359--379.
+\bibitem{lu} Lucas, R. E. (1976). Econometric Policy Evaluation: A Critique. \emph{Carnegie-Rochester Conference Series on Public Policy}, 1, 19--46.
+\bibitem{r12} MacKinnon, J. G. (2010). \emph{Critical Values for Cointegration Tests}. Queen's Economics Department Working Paper 1227.
+\bibitem{ro} Rogoff, K. (1996). The Purchasing Power Parity Puzzle. \emph{Journal of Economic Literature}, 34(2), 647--668.
+\bibitem{r13} Samuelson, P. A. (1964). Theoretical Notes on Trade Problems. \emph{Review of Economics and Statistics}, 46(2), 145--154.
+\bibitem{r14} Sarno, L. y Taylor, M. P. (2002). Purchasing Power Parity and the Real Exchange Rate. \emph{IMF Staff Papers}, 49(1), 65--105.
+\bibitem{sp} Shiller, R. J. y Perron, P. (1985). Testing the Random Walk Hypothesis: Power versus Frequency of Observation. \emph{Economics Letters}, 18(4), 381--386.
+\bibitem{r15} Taylor, M. P., Peel, D. A. y Sarno, L. (2001). Nonlinear Mean-Reversion in Real Exchange Rates: Toward a Solution to the Purchasing Power Parity Puzzles. \emph{International Economic Review}, 42(4), 1015--1042.
+\bibitem{r16} Taylor, M. P. y Sarno, L. (1998). The Behavior of Real Exchange Rates During the Post-Bretton Woods Period. \emph{Journal of International Economics}, 46(2), 281--312.
+\bibitem{r17} Teräsvirta, T. (1994). Specification, Estimation, and Evaluation of Smooth Transition Autoregressive Models. \emph{Journal of the American Statistical Association}, 89(425), 208--218.
+\bibitem{wi} Williamson, J. (ed.) (1994). \emph{Estimating Equilibrium Exchange Rates}. Washington, DC: Institute for International Economics.
+\end{thebibliography}
+\end{document}
