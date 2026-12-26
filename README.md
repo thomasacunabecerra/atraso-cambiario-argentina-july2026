@@ -24,3 +24,9 @@ En `datos/crudos/`, tal como se descargaron en julio de 2026: BCRA (ITCRM), INDE
 ## Autor
 
 Thomas J. Acuña Becerra, Facultad de Ciencias Económicas, UNC. Código desarrollado con asistencia de IA (Claude).
+
+## Licencia
+
+El código (`R/` y `correr_todo.sh`) se distribuye bajo licencia MIT.
+El informe es © 2026 Thomas J. Acuña Becerra, todos los derechos reservados.
+Los datos pertenecen a sus fuentes y conservan sus propias condiciones de uso.
